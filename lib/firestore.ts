@@ -67,7 +67,7 @@ export async function getBookingsByShop(shopId: string): Promise<Booking[]> {
     orderBy("datetime", "desc")
   );
   const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Booking));
+  return snap.docs.map((d) => ({ id: d.id, ...d.data() } as unknown as Booking));
 }
 
 export async function getTodayBookings(shopId: string): Promise<Booking[]> {
@@ -83,7 +83,7 @@ export async function getTodayBookings(shopId: string): Promise<Booking[]> {
     where("datetime", "<=", Timestamp.fromDate(end))
   );
   const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Booking));
+  return snap.docs.map((d) => ({ id: d.id, ...d.data() } as unknown as Booking));
 }
 
 export async function createBooking(data: Omit<Booking, "id">): Promise<string> {
@@ -105,7 +105,7 @@ export async function updateBookingStatus(
 export async function getCustomersByShop(shopId: string): Promise<Customer[]> {
   const q = query(collection(db, "customers"), where("shopId", "==", shopId));
   const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Customer));
+  return snap.docs.map((d) => ({ id: d.id, ...d.data() } as unknown as Customer));
 }
 
 export async function upsertCustomer(shopId: string, name: string, phone: string) {
